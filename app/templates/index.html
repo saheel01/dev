@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootcamp Guestbook</title>
+  <style>
+    :root{--bg:#0d1117;--panel:#161b22;--ink:#e6edf3;--muted:#9198a1;--accent:#58a6ff;--line:#30363d}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,sans-serif;
+         line-height:1.5;padding:2rem 1rem;max-width:720px;margin:0 auto}
+    h1{font-size:1.8rem;margin-bottom:.25rem}
+    p.sub{color:var(--muted);margin-bottom:1.5rem}
+    form{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+         padding:1.2rem;margin-bottom:1.5rem;display:grid;gap:.6rem}
+    input,textarea{width:100%;background:#0d1117;border:1px solid var(--line);border-radius:8px;
+         color:var(--ink);padding:.6rem .8rem;font:inherit}
+    textarea{resize:vertical;min-height:60px}
+    button{background:var(--accent);color:#04121f;border:0;border-radius:8px;
+         padding:.6rem 1rem;font-weight:600;cursor:pointer;justify-self:start}
+    .entry{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+         padding:.8rem 1rem;margin-bottom:.6rem}
+    .entry .who{font-weight:600;color:var(--accent)}
+    .entry .when{color:var(--muted);font-size:.8rem}
+    .empty{color:var(--muted);font-style:italic}
+    footer{margin-top:2rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line);padding-top:1rem}
+  </style>
+</head>
+<body>
+  <h1>Bootcamp Guestbook</h1>
+  <p class="sub">A tiny 3-tier app: this page (served by Flask, later fronted by nginx) reads and writes to Postgres.</p>
+
+  <form method="post" action="/entries">
+    <input name="name" maxlength="80" placeholder="Your name" required>
+    <textarea name="message" maxlength="280" placeholder="Leave a message" required></textarea>
+    <button type="submit">Sign the guestbook</button>
+  </form>
+
+  {% if entries %}
+    {% for e in entries %}
+      <div class="entry">
+        <div class="who">{{ e.name }}</div>
+        <div>{{ e.message }}</div>
+        <div class="when">{{ e.created_at.strftime('%Y-%m-%d %H:%M') if e.created_at else '' }}</div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty">No entries yet. Be the first to sign it.</p>
+  {% endif %}
+
+  <footer>
+    Tiers: browser &rarr; nginx (web) &rarr; Flask (app) &rarr; Postgres (data).
+    Health check at <code>/healthz</code>, JSON at <code>/api/entries</code>.
+  </footer>
+</body>
+</html>

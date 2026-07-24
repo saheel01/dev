@@ -1,0 +1,18 @@
+# Never bake the host virtualenv into the image
+venv/
+
+# Python cruft
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local dev / secrets
+.env
+.git/
+.gitignore
+tests/
+
+# Editor noise
+.vscode/
+.idea/
